@@ -1,0 +1,8 @@
+{%- comment -%} 사용법: {% include post-card.html post=post location="home_list" %} {%- endcomment -%}
+{%- assign pc = site.data.categories | where: "id", include.post.cat | first -%}
+<a class="post-card" href="{{ include.post.url | relative_url }}"
+   data-track="post" data-post-id="{{ include.post.post_id }}" data-category="{{ include.post.cat }}" data-location="{{ include.location }}">
+  <span class="tag tag-{{ include.post.cat }}">{{ pc.name }}</span>
+  <h3>{{ include.post.title }}</h3>
+  <p>{{ include.post.summary }}</p>
+</a>

@@ -1,0 +1,32 @@
+---
+layout: default
+---
+<section class="hero">
+  <h1>미국유학, 처음부터 끝까지</h1>
+  <p>{{ site.description }}</p>
+</section>
+
+<section>
+  <h2 class="section-title">카테고리</h2>
+  <div class="cat-grid">
+    {%- for c in site.data.categories %}
+    <a class="cat-card" href="{{ '/' | append: c.id | append: '/' | relative_url }}"
+       data-track="category" data-category="{{ c.id }}" data-location="home_card">
+      <span class="cat-icon">{{ c.icon }}</span>
+      <h3>{{ c.name }}</h3>
+      <p>{{ c.summary }}</p>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">전체 글</h2>
+  <div class="post-list">
+    {%- for post in site.posts %}
+    {% include post-card.html post=post location="home_list" %}
+    {%- endfor %}
+  </div>
+</section>
+
+{% include instagram-cta.html location="home" %}

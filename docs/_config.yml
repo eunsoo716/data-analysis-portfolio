@@ -1,0 +1,39 @@
+# ─────────────────────────────────────────────
+# 사이트 기본 설정 (여기만 바꾸면 사이트 전체에 반영돼요)
+# ─────────────────────────────────────────────
+title: "미국유학 A to Z"
+description: "입시부터 대학생활, 취업까지. 미국에서 오래 살아본 사람이 직접 겪고 정리한 미국유학 이야기."
+author: "Eunsoo"
+lang: ko
+
+# GitHub Pages 주소: https://eunsoo716.github.io/data-analysis-portfolio/
+url: "https://eunsoo716.github.io"
+baseurl: "/data-analysis-portfolio"
+
+# GA4 측정 ID
+ga4_measurement_id: "G-3B39FT1Q95"
+
+# 사이트 버전: 나중에 '개선 1회'를 하면 "v2"로 바꾸세요.
+# 모든 이벤트에 site_version으로 같이 기록돼서 개선 전/후 비교가 쉬워져요.
+site_version: "v1"
+
+# 인스타그램 계정 주소 (계정을 만든 뒤 바꾸세요)
+instagram_url: "https://www.instagram.com/"
+instagram_handle: "@계정준비중"
+
+# 글 주소 모양: /posts/admission-01/
+permalink: /posts/:title/
+
+markdown: kramdown
+timezone: Asia/Seoul
+exclude:
+  - README.md
+
+# 글(_posts)에는 자동으로 post 레이아웃과 page_type: post가 붙어요.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      page_type: post

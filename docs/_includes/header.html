@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="{{ '/' | relative_url }}">미국유학 <strong>A to Z</strong></a>
+    <nav class="nav">
+      {%- for c in site.data.categories %}
+      <a href="{{ '/' | append: c.id | append: '/' | relative_url }}"
+         class="{% if page.cat == c.id %}active{% endif %}"
+         data-track="category" data-category="{{ c.id }}" data-location="nav">{{ c.name }}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+</header>

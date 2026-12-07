@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{%- assign c = site.data.categories | where: "id", page.cat | first -%}
+<section class="hero hero-small">
+  <p class="crumb"><a href="{{ '/' | relative_url }}">홈</a> › {{ c.name }}</p>
+  <h1>{{ c.icon }} {{ c.name }}</h1>
+  <p>{{ c.summary }}</p>
+</section>
+
+<div class="post-list">
+  {%- assign cat_posts = site.posts | where: "cat", page.cat -%}
+  {%- for post in cat_posts %}
+  {% include post-card.html post=post location="category_list" %}
+  {%- endfor %}
+</div>
+
+<section>
+  <h2 class="section-title">다른 카테고리</h2>
+  <div class="chip-row">
+    {%- for o in site.data.categories %}{% if o.id != page.cat %}
+    <a class="chip" href="{{ '/' | append: o.id | append: '/' | relative_url }}"
+       data-track="category" data-category="{{ o.id }}" data-location="category_other">{{ o.icon }} {{ o.name }}</a>
+    {%- endif %}{% endfor %}
+  </div>
+</section>
+
+{% include instagram-cta.html location="category" %}
